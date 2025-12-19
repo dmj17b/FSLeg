@@ -1,0 +1,22 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian"/>
+
+  <worldbody>
+    <body name="torso" pos="0 0 0.5">
+      <geom size="0.1 0.1 0.1" type="box" mass="15" rgba="0.694118 0.65098 0.533333 1"/>
+      <body name="thigh" pos="0 0.15 0">
+        <joint name="hip" pos="0 0 0" axis="0 1 0"/>
+        <geom size="0.075 0.1" pos="0 0 -0.1" type="capsule" mass="5" rgba="0.694118 0.65098 0.533333 1"/>
+        <body name="shin" pos="0 0.15 -0.2">
+          <joint name="knee" pos="0 0 0" axis="0 1 0"/>
+          <geom size="0.075 0.2" quat="0.707107 0 0.707107 0" type="capsule" mass="5" rgba="0.694118 0.65098 0.533333 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="hip_motor" joint="hip"/>
+    <general name="knee_motor" joint="knee"/>
+  </actuator>
+</mujoco>
